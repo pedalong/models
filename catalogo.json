@@ -1,0 +1,134 @@
+{
+  "catalog": 1,
+  "version": "2026.12.1",
+  "licenses": {
+    "btc": {
+      "name": "BTC-ISMIR19 (Bi-directional Transformer for Chord recognition)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2019 Jonggwon Park",
+      "url": "https://github.com/jayg996/BTC-ISMIR19",
+      "note": "Pesos del autor, convertidos a ONNX con el CQT dentro del grafo."
+    },
+    "beat_this": {
+      "name": "beat_this (Institute of Computational Perception, JKU Linz)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2024 Institute of Computational Perception, JKU Linz, Austria",
+      "url": "https://github.com/CPJKU/beat_this",
+      "note": "Pesos del autor, convertidos a ONNX (el mel, aparte)."
+    }
+  },
+  "models": [
+    {
+      "id": "beat-mel",
+      "version": 1,
+      "file": "beat_mel.onnx",
+      "task": "pulsos",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "beat_this",
+      "contract": {
+        "in": "audio: float32[N], mono 22 050 Hz",
+        "out": "spect: float32[T, 128], 50 fps"
+      },
+      "size": 270307,
+      "sha256": "ff1c020a2b7021af7bc462ad8ff01b03bf1faf0921d5b8f913b0285d011b6e9b"
+    },
+    {
+      "id": "beat-small0-750",
+      "version": 1,
+      "file": "beat_small0.T750.int8.onnx",
+      "task": "pulsos",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "beat_this",
+      "contract": {
+        "in": "spect: float32[1, 750, 128]",
+        "out": "beat, downbeat: float32[1, 750] (logits)"
+      },
+      "size": 4576331,
+      "sha256": "3e3c6fbab756fca6a188fe06dd007f4430adf76496b6acbff3c4c1db375a6316"
+    },
+    {
+      "id": "beat-small0",
+      "version": 1,
+      "file": "beat_small0.int8.onnx",
+      "task": "pulsos",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "beat_this",
+      "contract": {
+        "in": "spect: float32[1, 1500, 128]",
+        "out": "beat, downbeat: float32[1, 1500] (logits)"
+      },
+      "size": 3978897,
+      "sha256": "388b123d2b68a329a175bb342518640544d3095b83e67f9cdb931d615589b8b6"
+    },
+    {
+      "id": "beat-final0",
+      "version": 1,
+      "file": "beat_final0.int8.onnx",
+      "task": "pulsos",
+      "level": "escritorio",
+      "platforms": [
+        "web"
+      ],
+      "license": "beat_this",
+      "contract": {
+        "in": "spect: float32[1, 1500, 128]",
+        "out": "beat, downbeat: float32[1, 1500] (logits)"
+      },
+      "size": 22181585,
+      "sha256": "e86b3caa6848efb6c94d2e101e402147ac874ccb16e395db915c99c2a3bbf96b"
+    },
+    {
+      "id": "btc",
+      "version": 1,
+      "file": "btc_large_cqt.int8.onnx",
+      "task": "acordes",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "btc",
+      "contract": {
+        "in": "audio: float32[1, 220500], n_valid: int64[1]",
+        "out": "probs: float32[1, 108, 170]"
+      },
+      "size": 5706844,
+      "sha256": "8966aae3959ff3430b90a688b90e4048c6c21357699e69138f49f37aa04824a7"
+    },
+    {
+      "id": "btc-cqt",
+      "version": 1,
+      "file": "btc_feat_only.fp32.onnx",
+      "task": "secciones",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "btc",
+      "contract": {
+        "in": "audio: float32[1, 220500]",
+        "out": "feat: float32[1, 108, 144] (log-CQT normalizado)"
+      },
+      "size": 782132,
+      "sha256": "866e94e2488ade6dc65ae97239bbf086296f9af96988b0354a3087cb159cd423"
+    }
+  ]
+}
