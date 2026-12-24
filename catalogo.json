@@ -1,13 +1,13 @@
 {
   "catalog": 1,
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "licenses": {
-    "btc": {
-      "name": "BTC-ISMIR19 (Bi-directional Transformer for Chord recognition)",
-      "spdx": "MIT",
-      "copyright": "Copyright (c) 2019 Jonggwon Park",
-      "url": "https://github.com/jayg996/BTC-ISMIR19",
-      "note": "Pesos del autor, convertidos a ONNX con el CQT dentro del grafo."
+    "crema": {
+      "name": "CREMA (convolutional and recurrent estimators for music analysis)",
+      "spdx": "BSD-2-Clause",
+      "copyright": "Copyright (c) 2017, Brian McFee",
+      "url": "https://github.com/bmcfee/crema",
+      "note": "Pesos del autor, convertidos a ONNX con el espectro dentro del grafo. Brian McFee y Juan Pablo Bello, «Structured training for large-vocabulary chord recognition», ISMIR 2017."
     },
     "beat_this": {
       "name": "beat_this (Institute of Computational Perception, JKU Linz)",
@@ -93,9 +93,9 @@
       "sha256": "e86b3caa6848efb6c94d2e101e402147ac874ccb16e395db915c99c2a3bbf96b"
     },
     {
-      "id": "btc",
+      "id": "crema",
       "version": 1,
-      "file": "btc_large_cqt.int8.onnx",
+      "file": "crema_acordes.onnx",
       "task": "acordes",
       "level": "basico",
       "platforms": [
@@ -103,32 +103,13 @@
         "android",
         "ios"
       ],
-      "license": "btc",
+      "license": "crema",
       "contract": {
-        "in": "audio: float32[1, 220500], n_valid: int64[1]",
-        "out": "probs: float32[1, 108, 170]"
+        "in": "audio: float32[1, N], la canción entera, mono 22 050 Hz",
+        "out": "probs: float32[T, 170], chroma: float32[T, 12], un fotograma cada 2 048 muestras"
       },
-      "size": 5706844,
-      "sha256": "8966aae3959ff3430b90a688b90e4048c6c21357699e69138f49f37aa04824a7"
-    },
-    {
-      "id": "btc-cqt",
-      "version": 1,
-      "file": "btc_feat_only.fp32.onnx",
-      "task": "secciones",
-      "level": "basico",
-      "platforms": [
-        "web",
-        "android",
-        "ios"
-      ],
-      "license": "btc",
-      "contract": {
-        "in": "audio: float32[1, 220500]",
-        "out": "feat: float32[1, 108, 144] (log-CQT normalizado)"
-      },
-      "size": 782132,
-      "sha256": "866e94e2488ade6dc65ae97239bbf086296f9af96988b0354a3087cb159cd423"
+      "size": 2207663,
+      "sha256": "128d14aacc86c30cce599e158df565bebb41a75e724507efecf1f818874197b4"
     }
   ]
 }
