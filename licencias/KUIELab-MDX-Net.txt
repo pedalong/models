@@ -1,0 +1,8 @@
+KUIELab-MDX-Net: A Two-Stream Neural Network for Music Demixing
+Minseok Kim, Woosung Choi, Jaehwa Chung, Daewon Lee, Soonyoung Jung
+
+Pesos: https://zenodo.org/records/6513062 (doi:10.5281/zenodo.6513062)
+Licencia: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Se redistribuye sin cambios la red de voz de la variante B (onnx_B/vocals.onnx). Se ofrece tal cual, sin garantías.

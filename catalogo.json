@@ -1,6 +1,6 @@
 {
   "catalog": 1,
-  "version": "2026.12.2",
+  "version": "2026.12.5",
   "licenses": {
     "crema": {
       "name": "CREMA (convolutional and recurrent estimators for music analysis)",
@@ -15,6 +15,48 @@
       "copyright": "Copyright (c) 2024 Institute of Computational Perception, JKU Linz, Austria",
       "url": "https://github.com/CPJKU/beat_this",
       "note": "Pesos del autor, convertidos a ONNX (el mel, aparte)."
+    },
+    "open_unmix": {
+      "name": "Open-Unmix «umxhq» (Inria)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2019 Inria (Fabian-Robert Stöter, Antoine Liutkus)",
+      "url": "https://github.com/sigsep/open-unmix-pytorch",
+      "note": "La red de voz de los pesos publicados en Zenodo (3370489), convertida a ONNX y pasada a 8 bits."
+    },
+    "kuielab": {
+      "name": "KUIELab-MDX-Net",
+      "spdx": "CC-BY-4.0",
+      "copyright": "Minseok Kim, Woosung Choi, Jaehwa Chung, Daewon Lee y Soonyoung Jung",
+      "url": "https://zenodo.org/records/6513062",
+      "note": "La red de voz de la variante B, sin cambios. «KUIELab-MDX-Net: A Two-Stream Neural Network for Music Demixing», 2021."
+    },
+    "lyrics_alignment": {
+      "name": "LyricsAlignment-Multilingual (Queen Mary University of London)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2022 Jiawen Huang",
+      "url": "https://github.com/jhuang448/LyricsAlignment-Multilingual",
+      "note": "Pesos de la autora («Baseline»), convertidos a ONNX y pasados a 8 bits."
+    },
+    "basic_pitch": {
+      "name": "Basic Pitch (Spotify)",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright 2022 Spotify AB",
+      "url": "https://github.com/spotify/basic-pitch",
+      "note": "Los pesos que publica Spotify, en su versión ONNX y sin cambios. Rachel M. Bittner y otros, «A Lightweight Instrument-Agnostic Model for Polyphonic Note Transcription and Multipitch Estimation», ICASSP 2022."
+    },
+    "cmudict": {
+      "name": "CMU Pronouncing Dictionary",
+      "spdx": "BSD-2-Clause",
+      "copyright": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "note": "Sonidos agrupados en 28 clases."
+    },
+    "pinyin": {
+      "name": "pinyin-data y Unihan",
+      "spdx": "MIT y Unicode-3.0",
+      "copyright": "Copyright (c) 2016 mozillazg. Copyright © 1991-2026 Unicode, Inc.",
+      "url": "https://github.com/mozillazg/pinyin-data",
+      "note": "La lectura más común de cada carácter (kMandarin), con los sonidos agrupados en 28 clases."
     }
   },
   "models": [
@@ -110,6 +152,118 @@
       },
       "size": 2207663,
       "sha256": "128d14aacc86c30cce599e158df565bebb41a75e724507efecf1f818874197b4"
+    },
+    {
+      "id": "notes",
+      "version": 1,
+      "file": "basic_pitch.onnx",
+      "task": "acordes",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "basic_pitch",
+      "contract": {
+        "in": "serving_default_input_2:0: float32[N, 43844, 1], ventanas mono a 22 050 Hz",
+        "out": "StatefulPartitionedCall:1 y :2: float32[N, 172, 88], notas y ataques desde el la 0 (MIDI 21), un fotograma cada 256 muestras"
+      },
+      "size": 230444,
+      "sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec"
+    },
+    {
+      "id": "voice-light",
+      "version": 1,
+      "file": "voz_umxhq.int8.onnx",
+      "task": "voz",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "open_unmix",
+      "contract": {
+        "in": "mezcla: float32[T, 2, 2049], magnitud del espectro (4096/1024) a 44 100 Hz",
+        "out": "voz: float32[T, 2, 2049], magnitud"
+      },
+      "size": 9040158,
+      "sha256": "2dce71952c36ad1bc856f8e914d8dbed6119053262ec1f48cc71352b5b3ac174"
+    },
+    {
+      "id": "voice-sounds",
+      "version": 1,
+      "file": "voz_fonemas.int8.onnx",
+      "task": "voz",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "lyrics_alignment",
+      "contract": {
+        "in": "mel: float32[1, 1, 128, 3T], 22 050 Hz, salto 256",
+        "out": "logp: float32[1, T, 72]"
+      },
+      "size": 4907444,
+      "sha256": "ced61d459467ced6b7469a346d64b963e193bc09e3e54c5abd9f00ef70719bc8"
+    },
+    {
+      "id": "voice-fine",
+      "version": 1,
+      "file": "voz_kuielab_b.onnx",
+      "task": "voz",
+      "level": "basico",
+      "platforms": [
+        "web"
+      ],
+      "license": "kuielab",
+      "contract": {
+        "in": "input: float32[1, 4, 2048, 256], espectro (6144/1024) a 44 100 Hz",
+        "out": "output: float32[1, 4, 2048, 256]"
+      },
+      "size": 29703204,
+      "sha256": "9b7dcb9d878acb0f3e64ff3fd27750faae96577013f6d50f5996875bf4250713"
+    },
+    {
+      "id": "sounds-en",
+      "version": 1,
+      "file": "fonemas_en.txt",
+      "task": "voz",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "cmudict",
+      "contract": {
+        "in": "palabra",
+        "out": "sonidos, uno por letra (phonemes.ts)"
+      },
+      "size": 1961638,
+      "sha256": "302bbb9a62b43ce2da8b4a30b2992f1872146697ba43167fa8838831d35fe926"
+    },
+    {
+      "id": "sounds-zh",
+      "version": 1,
+      "file": "fonemas_zh.txt",
+      "task": "voz",
+      "level": "basico",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "pinyin",
+      "contract": {
+        "in": "carácter",
+        "out": "sonidos (phonemes.ts)"
+      },
+      "size": 67972,
+      "sha256": "4623be0601eebe8da06050e4ec04d46cac84b26eaa0783d641b04dec4c144a6d"
     }
   ]
 }
